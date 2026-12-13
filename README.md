@@ -97,6 +97,14 @@ Aplikasi web berbasis **Laravel** yang dirancang untuk mengelola operasional pen
 
 <img width="959" height="539" alt="Screenshot 2026-12-13 100030" src="https://github.com/user-attachments/assets/cd0c6ee7-1edb-4898-8719-fb522e7ddd01" />
 <img width="959" height="539" alt="Screenshot 2026-12-13 100053" src="https://github.com/user-attachments/assets/fcc4dfe6-dd88-465d-8ece-4adff52a1a95" />
+<img width="959" height="539" alt="Screenshot 2026-12-13 100143" src="https://github.com/user-attachments/assets/46210de9-4943-4f7f-9ca1-8ba36d7875c2" />
+<img width="959" height="539" alt="Screenshot 2026-12-13 100204" src="https://github.com/user-attachments/assets/729311b2-8d63-46d1-b39c-0c9610be069e" />
+<img width="959" height="539" alt="Screenshot 2026-12-13 100221" src="https://github.com/user-attachments/assets/f3e60b29-23e4-466d-ae63-e09cc7b96a7a" />
+<img width="959" height="539" alt="Screenshot 2026-12-13 100250" src="https://github.com/user-attachments/assets/ad925816-a331-41c0-82a5-31192f3a45ee" />
+<img width="959" height="539" alt="Screenshot 2026-12-13 100342" src="https://github.com/user-attachments/assets/955fb4e4-dc53-4ac9-8c44-4d95adaab17c" />
+
+
+
 
 
 
