@@ -96,6 +96,8 @@ Aplikasi web berbasis **Laravel** yang dirancang untuk mengelola operasional pen
 ## 7. Screenshot Tampilan Aplikasi
 
 <img width="959" height="539" alt="Screenshot 2026-12-13 100030" src="https://github.com/user-attachments/assets/cd0c6ee7-1edb-4898-8719-fb522e7ddd01" />
+<img width="959" height="539" alt="Screenshot 2026-12-13 100053" src="https://github.com/user-attachments/assets/fcc4dfe6-dd88-465d-8ece-4adff52a1a95" />
+
 
 
 ---
