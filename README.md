@@ -1,59 +1,59 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 1. Sistem Informasi Manajemen Booking Studio Musik
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web berbasis **Laravel** yang dirancang untuk mengelola operasional penyewaan ruangan studio musik serta penyewaan peralatan musik tambahan secara terstruktur. Proyek ini disusun sebagai Tugas Besar mata kuliah **Pemrograman Berorientasi Objek (PBO)** dengan menerapkan arsitektur MVC (*Model-View-Controller*), relasi database Eloquent ORM (*One-to-Many* dan *Many-to-Many* melalui tabel pivot `booking_equipment`), validasi input, dan autentikasi pengguna.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 2. Identitas Mahasiswa
+* **Nama:** INDAH ZAHROTUL AINI
+* **NPM:** 2025606601031
+* **Kelas:** B (SEMESTER 3)
+* **Mata Kuliah:** Pemrograman Berorientasi Objek (PBO)
+* **Repositori GitHub:** `indah031/pbo-laravel-01-studiomusik`
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 3. Teknologi yang Digunakan
+* **Bahasa Pemrograman:** PHP 8.2+
+* **Framework Backend:** Laravel 11 / 12
+* **Database:** MySQL (XAMPP)
+* **Frontend & Styling:** Blade Templating Engine, HTML5, CSS3, Bootstrap 5
+* **Web Server Lokal:** Apache / PHP Artisan Built-in Server
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 4. Daftar Fitur Aplikasi
+1. **Autentikasi Pengguna (`Auth`):** Sistem login admin (`admin@studiomusik.com`) yang melindungi seluruh halaman pengelolaan data menggunakan `middleware(['auth'])`.
+2. **Manajemen Data Ruangan Studio (CRUD):** Mengelola daftar ruangan studio musik (`Studio`), kapasitas, tarif sewa per jam, dan status ruangan.
+3. **Manajemen Data Peralatan Musik (CRUD):** Mengelola inventaris alat musik tambahan (`Equipment`) seperti gitar, drum, mikrofon, dan amplifier yang dapat disewa bersamaan dengan studio.
+4. **Transaksi Booking & Sewa Alat Musik (CRUD + Relasi Many-to-Many):** Mencatat pemesanan jadwal ruangan studio (`Booking`) sekaligus memilih lebih dari satu peralatan musik tambahan dalam satu transaksi menggunakan tabel pivot `booking_equipment` (`attach()` dan `sync()`).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 5. Pemetaan Implementasi 14 Materi PBO
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| No | Materi PBO | Implementasi pada Proyek Studio Musik | Nama Class / Interface | Letak File |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **Class & Object** | Definisi class model entitas dan controller yang diinstansiasi saat permintaan HTTP berjalan | `Studio`, `Equipment`, `Booking`, `User`, `BookingController` | `app/Models/Studio.php`, `app/Models/Booking.php`, `app/Http/Controllers/BookingController.php` |
+| 2 | **Property & Method** | Atribut data model dan fungsi aksi CRUD serta relasi antar entitas | `Booking` (`$fillable`, `studio()`, `equipments()`), `BookingController` (`index()`, `store()`, `update()`) | `app/Models/Booking.php`, `app/Http/Controllers/BookingController.php` |
+| 3 | **Constructor (`__construct`)** | Inisialisasi otomatis saat objek controller atau framework dijalankan | `Controller`, `BookingController` | `app/Http/Controllers/Controller.php`, `app/Http/Controllers/BookingController.php` |
+| 4 | **Encapsulation (Access Modifier)** | Pembatasan hak akses properti dan method menggunakan `public`, `protected`, dan `private` | `Booking` (`protected $fillable`), `User` (`protected $fillable`, `protected $hidden`) | `app/Models/Booking.php`, `app/Models/User.php` |
+| 5 | **Inheritance (Pewarisan)** | Model `Studio`, `Equipment`, `Booking` mewarisi `Model` Eloquent; `User` mewarisi `Authenticatable`; Controller mewarisi `Controller` | `Studio`, `Equipment`, `Booking`, `User`, `BookingController` | `app/Models/Studio.php`, `app/Models/Booking.php`, `app/Models/User.php` |
+| 6 | **Polymorphism (Overriding)** | Penyesuaian definisi relasi dan perilaku method bawaan Eloquent ORM pada masing-masing model | `Studio` (`bookings()`), `Equipment` (`bookings()`), `Booking` (`studio()`, `equipments()`) | `app/Models/Studio.php`, `app/Models/Equipment.php`, `app/Models/Booking.php` |
+| 7 | **Abstraction** | Penyembunyian kompleksitas query SQL melalui abstraksi Eloquent ORM | `Model` (Eloquent), `BookingController` | `app/Http/Controllers/BookingController.php` |
+| 8 | **Interface** | Penerapan kontrak autentikasi bawaan Laravel pada class pengguna | `Authenticatable` (`Illuminate\Foundation\Auth\User`) | `app/Models/User.php` |
+| 9 | **Static Method & Property** | Pemanggilan method statis untuk query database, pembuatan data, dan pendaftaran rute | `Booking::with()`, `Booking::create()`, `Route::resource()`, `Route::middleware()` | `app/Http/Controllers/BookingController.php`, `routes/web.php` |
+| 10 | **Namespace & Autoloading** | Pengorganisasian struktur kelas berbasis standar PSR-4 agar terhindar dari konflik penamaan | `App\Models`, `App\Http\Controllers` | `app/Models/*.php`, `app/Http/Controllers/*.php` |
+| 11 | **Relasi Antar Objek (Association)** | Relasi *One-to-Many* (`Studio` memiliki banyak `Booking`) dan *Many-to-Many* (`Booking` memiliki banyak `Equipment` via tabel pivot `booking_equipment`) | `Studio`, `Equipment`, `Booking` | `app/Models/Studio.php`, `app/Models/Equipment.php`, `app/Models/Booking.php` |
+| 12 | **Exception Handling & Validation** | Penanganan validasi input form secara otomatis sebelum data disimpan ke database | `BookingController` (`$request->validate([...])`) | `app/Http/Controllers/BookingController.php` |
+| 13 | **Collection & Array Manipulation** | Pengolahan kumpulan objek hasil query Eloquent dan sinkronisasi data tabel pivot | `BookingController` (`latest()->get()`, `attach()`, `sync()`) | `app/Http/Controllers/BookingController.php` |
+| 14 | **Arsitektur MVC & Dependency Injection** | Pemisahan lapisan data (`Model`), tampilan (`View`), dan logika (`Controller`) serta injeksi objek `Request` | `BookingController`, Blade Views | `app/Http/Controllers/BookingController.php`, `resources/views/` |
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 6. Panduan Instalasi & Konfigurasi Database dari Awal
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. **Clone Repositori:**
+   ```bash
+   git clone [https://github.com/indah031/pbo-laravel-01-studiomusik.git](https://github.com/indah031/pbo-laravel-01-studiomusik.git)
+   cd pbo-laravel-01-studiomusik
