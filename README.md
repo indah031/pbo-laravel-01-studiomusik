@@ -57,3 +57,62 @@ Aplikasi web berbasis **Laravel** yang dirancang untuk mengelola operasional pen
    ```bash
    git clone [https://github.com/indah031/pbo-laravel-01-studiomusik.git](https://github.com/indah031/pbo-laravel-01-studiomusik.git)
    cd pbo-laravel-01-studiomusik
+
+```
+
+2. **Instal Dependensi Composer:**
+   ```bash
+   composer install
+   ```
+
+3. **Konfigurasi File Environment (`.env`):**
+   Salin file `.env.example` menjadi `.env`, lalu sesuaikan pengaturan database MySQL berikut:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=db_studiomusik
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+4. **Buat Database & Jalankan Migrasi:**
+   Buat database baru bernama `db_studiomusik` di **phpMyAdmin**, lalu jalankan perintah berikut di terminal:
+   ```bash
+   php artisan key:generate
+   php artisan migrate --seed
+   ```
+
+5. **Jalankan Server Aplikasi:**
+   ```bash
+   php artisan serve
+   ```
+   Buka aplikasi di browser melalui alamat `[http://127.0.0.1:8000](http://127.0.0.1:8000)` dan masuk menggunakan akun default:
+   * **Email:** `admin@studiomusik.com`
+   * **Password:** `12345678`
+
+---
+
+## 7. Screenshot Tampilan Aplikasi
+
+*(Tempelkan/seret gambar screenshot tampilan aplikasimu tepat di bawah baris ini)*
+
+---
+
+## 8. Tautan (Link) Video YouTube Demonstrasi
+* **Link Video YouTube:** *(Tempelkan link YouTube video presentasimu di sini)*
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
