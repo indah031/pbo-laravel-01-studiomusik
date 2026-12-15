@@ -111,7 +111,7 @@ Aplikasi web berbasis **Laravel** yang dirancang untuk mengelola operasional pen
 ---
 
 ## 8. Tautan (Link) Video YouTube Demonstrasi
-* **Link Video YouTube:** *(Tempelkan link YouTube video presentasimu di sini)*
+* **Link Video YouTube:** https://youtu.be/Xrsgte16vus?si=X0eeCz2D8fKisZu4
 
 
 
